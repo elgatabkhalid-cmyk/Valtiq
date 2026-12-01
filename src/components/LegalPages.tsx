@@ -108,7 +108,7 @@ function Privacidad() {
       <h2>4. Destinatarios</h2>
       <p>
         Los miembros de su organización, según su rol, y nuestros proveedores técnicos: Supabase (base de datos y
-        autenticación, región UE), Netlify (alojamiento de la aplicación), Make (automatizaciones) y {L.aiProvider}
+        autenticación, región UE), Netlify (alojamiento de la aplicación), Make (automatizaciones) y {L.aiProvider}{" "}
         (clasificación de correos). No vendemos datos. [A VERIFICAR: contratos de encargo y garantías de cada
         proveedor, incluidas las transferencias fuera del Espacio Económico Europeo.]
       </p>
@@ -203,7 +203,7 @@ function Confidentialite() {
       <h2>4. Destinataires</h2>
       <p>
         Les membres de votre organisation, selon leur rôle, et nos prestataires techniques : Supabase (base de données
-        et authentification, région UE), Netlify (hébergement), Make (automatisations) et {L.aiProvider}
+        et authentification, région UE), Netlify (hébergement), Make (automatisations) et {L.aiProvider}{" "}
         (classification des emails). Nous ne vendons aucune donnée. [À VÉRIFIER : contrats et garanties de chaque
         prestataire, y compris en cas de transfert hors de l'Espace économique européen.]
       </p>

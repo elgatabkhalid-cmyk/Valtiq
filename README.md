@@ -121,3 +121,4 @@ Nouvelle page **Boîte de réception** pour suivre le module emails de l'équipe
 - Site : politique de sécurité du contenu (CSP) ; serveur de développement limité à l'ordinateur local.
 - Décision D-10 : un site Netlify et un projet Supabase par client. Procédure dans `docs/nouveau-client.md` ;
   politique de confidentialité mise à jour en conséquence.
+- Fournisseur d'IA retenu (01/12/2026) : Anthropic (modèles Claude), affiché dans la politique de confidentialité.

@@ -144,6 +144,8 @@ par client. À réexaminer au bilan à 10 clients (L11-06).
 
 ## Décisions à prendre ensemble (récapitulatif)
 
+- [x] Fournisseur d'IA (L1-08) : **Anthropic (modèles Claude)**, décidé le 01/12/2026
+
 - [x] D-04 : jeton haché sans HMAC pour la démo et les pilotes (décidé le 18/11/2026)
 - [x] D-10 : un site Netlify et un projet Supabase par client (décidé le 24/11/2026)
 - [ ] L1-07 : « Valtiq » = développement + démo ; projet central = tableau partagé au début
