@@ -9,10 +9,10 @@ export const LEGAL = {
   registration: "[A COMPLETAR · Registro Mercantil de …, tomo, folio, hoja]",
   address: "[A COMPLETAR · domicilio social]",
   contactEmail: "[A COMPLETAR · email de contacto]",
-  aiProvider: "[A COMPLETAR · proveedor de IA usado para clasificar los correos]",
+  aiProvider: "Anthropic (Claude)",
   /** Meses de conservación tras el fin del contrato (null = a completar). */
   retentionMonths: null as number | null,
-  lastUpdate: "2026-11-24"
+  lastUpdate: "2026-12-01"
 };
 
 export const isPending = (v: string | number | null) => v === null || (typeof v === "string" && v.startsWith("["));
