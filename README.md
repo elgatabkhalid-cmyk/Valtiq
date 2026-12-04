@@ -39,6 +39,7 @@ Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
 | `src/i18n*.ts` | Traductions (le français sert de clé) |
 | `supabase/migrations/` | Migrations de la base, au format CLI Supabase |
 | `supabase/functions/assistant/` | Fonction Edge de l'assistant IA (appelle Claude, d'Anthropic ; clé en secret Supabase) |
+| `.github/workflows/ci.yml`, `scripts/check-i18n.py` | Vérifications automatiques GitHub : types, construction, traductions, absence de clé secrète, fonction IA |
 | `docs/` | Sécurité, vérifications et décisions, mise en service d'un nouveau client (`nouveau-client.md`) |
 
 ## Historique des versions
