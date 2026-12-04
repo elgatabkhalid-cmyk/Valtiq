@@ -531,5 +531,17 @@ export const EN: Record<string, string> = {
   "Filtrer par statut": "Filter by status",
   "Terminées": "Done",
   "Tous les statuts": "All statuses",
-  "À faire": "To do"
+  "À faire": "To do",
+  "Basic": "Basic",
+  "Business": "Business",
+  "Premium": "Premium",
+  "Forfait": "Plan",
+  "Ce module est inclus dans le forfait {plan}. Contactez VALTIQ pour changer de forfait.": "This module is included in the {plan} plan. Contact VALTIQ to change your plan.",
+  "Inclus dans le forfait {plan}": "Included in the {plan} plan",
+  "Limite de {max} utilisateurs du forfait {plan} atteinte. Contactez VALTIQ pour changer de forfait.": "The {plan} plan's limit of {max} users has been reached. Contact VALTIQ to change your plan.",
+  "Non inclus dans votre forfait": "Not included in your plan",
+  "Pour changer de forfait, contactez VALTIQ.": "To change your plan, contact VALTIQ.",
+  "{n} utilisateur(s) sur {max} (invitations en attente comprises)": "{n} user(s) out of {max} (pending invitations included)",
+  "Limite d'utilisateurs de votre forfait atteinte. Contactez VALTIQ pour changer de forfait.": "Your plan's user limit has been reached. Contact VALTIQ to change your plan.",
+  "Le forfait est géré par VALTIQ. Contactez-nous pour en changer.": "Your plan is managed by VALTIQ. Contact us to change it."
 };

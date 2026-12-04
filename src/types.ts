@@ -3,7 +3,8 @@ export type LeadStatus = "new" | "contacted" | "qualified" | "customer" | "lost"
 export type TaskStatus = "todo" | "doing" | "done";
 export type TaskPriority = "low" | "normal" | "high";
 
-export type OrgInfo = { id: string; name: string; role: Role };
+export type Plan = "basic" | "business" | "premium";
+export type OrgInfo = { id: string; name: string; role: Role; plan: Plan };
 
 export type Company = {
   id: string; organization_id: string; name: string; sector: string | null; website: string | null;

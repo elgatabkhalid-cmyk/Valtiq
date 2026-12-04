@@ -52,6 +52,11 @@ Durée estimée : 30 à 45 minutes. Qui : Khalid (base, site), puis Soufyane (Ma
    `valtiqz` avant de créer le deuxième site.
 4. Nom du site : `valtiq-<client>` ; plus tard un sous-domaine `<client>.<domaine>` (Domain management).
 5. Déployer, ouvrir le site, créer le compte du responsable du client, puis créer son organisation.
+   Elle est créée en **Basic**. Pour un autre forfait, dans le SQL Editor du projet du client :
+   ```sql
+   update public.organizations set plan = 'business' where name = '<nom de l''organisation>';
+   ```
+   (`basic`, `business` ou `premium` ; seul VALTIQ peut changer le forfait, jamais le client.)
 6. Vérifier sur le site : connexion, déconnexion, mot de passe oublié, ajout d'un prospect.
 
 ## 3. Automatisation (Make)

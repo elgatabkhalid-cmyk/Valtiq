@@ -9,6 +9,7 @@ import type {
 } from "../types";
 import { loc, t, tv } from "../i18n";
 import { LangSwitch } from "./LangSwitch";
+import { PLANS } from "../lib/plans";
 import { money as formatMoney } from "../lib/format";
 
 export type Page = "dashboard" | "inbox" | "leads" | "pipeline" | "tasks" | "agenda" | "invoices" | "automation" | "assistant" | "settings";
@@ -394,6 +395,9 @@ export function SettingsPage({ org, email, members, invitations, currentUserId, 
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<"admin" | "sales">("sales");
   const [inviteError, setInviteError] = useState("");
+  const plan = PLANS[org.plan];
+  const seats = members.length + invitations.length;
+  const full = seats >= plan.maxUsers;
 
   async function submitInvite(e: FormEvent) {
     e.preventDefault();
@@ -408,6 +412,9 @@ export function SettingsPage({ org, email, members, invitations, currentUserId, 
       <PageHeading eyebrow="CONFIGURATION" title="Paramètres" desc="Votre espace de travail VALTIQ." />
       <div className="settings-grid">
         <div className="panel setting-card"><Building2 /><h3>{t("Organisation")}</h3><p>{org.name}</p><p>{t("Votre rôle :")} {t(ROLE_LABELS[org.role])}</p></div>
+        <div className="panel setting-card"><Sparkles /><h3>{t("Forfait")}</h3><p><b>{plan.label}</b></p>
+          <p>{t("{n} utilisateur(s) sur {max} (invitations en attente comprises)", { n: seats, max: plan.maxUsers })}</p>
+          <p className="muted">{t("Pour changer de forfait, contactez VALTIQ.")}</p></div>
         <div className="panel setting-card"><Users /><h3>{t("Compte")}</h3><p>{email}</p><button type="button" className="secondary" onClick={onSignOut}>{t("Se déconnecter")}</button></div>
       </div>
       <section className="panel invite-panel lang-panel">
@@ -440,8 +447,9 @@ export function SettingsPage({ org, email, members, invitations, currentUserId, 
                 <option value="admin">{t("Administrateur (supprime, invite)")}</option>
               </select>
             </label>
-            <button type="submit" className="primary" disabled={busy}>{t("Inviter")}</button>
+            <button type="submit" className="primary" disabled={busy || full}>{t("Inviter")}</button>
           </form>
+          {full && <div className="form-error" role="status">{t("Limite de {max} utilisateurs du forfait {plan} atteinte. Contactez VALTIQ pour changer de forfait.", { max: plan.maxUsers, plan: plan.label })}</div>}
           {inviteError && <div className="form-error" role="alert">{inviteError}</div>}
           {invitations.length > 0 && (
             <div className="table-wrap">
