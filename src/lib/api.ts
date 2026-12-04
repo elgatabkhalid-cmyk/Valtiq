@@ -4,7 +4,7 @@ import { isPlan } from "./plans";
 import type {
   ActivityRow, Appointment, AppointmentStatus, AutomationRule, AutomationRun, Company, IntegrationInfo, Invoice, InvoiceStatus,
   Attachment, ContactCategory, EmailDetail, EmailRow, EmailStatus, Mailbox, MessageType, Contact, Invitation, LeadStatus, Member, OrgInfo, Opportunity, Role, Stage,
-  TaskRow, TaskStatus, Workspace,
+  Report, TaskRow, TaskStatus, Workspace,
   AppointmentInput, DealInput, EditableKind, InvoiceInput, LeadInput, TaskInput
 } from "../types";
 
@@ -282,6 +282,12 @@ export async function updateInvoice(id: string, input: InvoiceInput) {
 
 export async function setInvoiceStatus(id: string, status: InvoiceStatus) {
   unwrap(await db().from("invoices").update({ status }).eq("id", id));
+}
+
+// ----- Rapports (forfaits Business et Premium) -----
+/** Rapport commercial calculé par la base ; `from` et `to` au format AAAA-MM-JJ, bornes incluses. */
+export async function loadReport(orgId: string, from: string, to: string): Promise<Report> {
+  return unwrap(await db().rpc("rapport_commercial", { p_org: orgId, p_debut: from, p_fin: to })) as Report;
 }
 
 // ----- Intégration Make (clé par organisation) -----

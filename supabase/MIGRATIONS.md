@@ -26,6 +26,7 @@ du projet `znzdvhfczkhyubkjqvow`. Pour recréer une base : exécuter d'abord `su
 | 15 | 20261118141431 | v0_8_1_cron_relances ² | CRM |
 | 16 | 20261124011215 | v0_10_boites_privees ³ | CRM (validé par l'Automatisation) |
 | 17 | 20261204133644 | v0_11_forfaits ⁴ | CRM |
+| 18 | 20261204134612 | v0_12_rapports ⁵ | CRM |
 
 Les fichiers 1 à 17 sont une **copie exacte** du SQL enregistré dans Supabase, vérifiée le 18/11/2026 (le 24/11/2026 pour le 16, le 04/12/2026 pour le 17) par
 comparaison de `md5sum <fichier>` avec `select version, md5(statements[1]) from supabase_migrations.schema_migrations` :
@@ -48,6 +49,7 @@ a5d7d41b1d2cfc198d7d3be3e79162e7  20261115232128_v0_6_emails_03_securite.sql
 2a44d0e34e68bf6362fd5e6ec1f1bd99  20261118141431_v0_8_1_cron_relances.sql
 7bd416269ffb3d77de99320a2a45ac6e  20261124011215_v0_10_boites_privees.sql
 eaffaebb5a8af4a564a8ea276d901d10  20261204133644_v0_11_forfaits.sql
+0bcc1eb0215b53e197588c7c1adec37c  20261204134612_v0_12_rapports.sql
 ```
 
 ¹ Schéma de base, exécuté à l'origine dans le SQL Editor (ancien `schema_v0_2.sql`). Il a été inscrit comme
@@ -62,6 +64,8 @@ Les anciens fichiers `supabase/migration_v0_*.sql` (dont les versions v0_3 à v0
 visibilité et propriétaire d'une boîte modifiables par le seul owner, table `emails` en temps réel. Voir `docs/securite.md`.
 ⁴ Forfaits Basic / Business / Premium : colonne `organizations.plan` (modifiable seulement par VALTIQ, sans utilisateur
 connecté) et limite d'utilisateurs 3 / 8 / 20 appliquée par la base sur les invitations et les membres.
+⁵ Fonction `rapport_commercial(org, début, fin)` en lecture seule, SECURITY INVOKER (les règles RLS de l'utilisateur
+s'appliquent), réservée aux membres de l'organisation ; aucune fonction appelée par Make n'est modifiée.
 
 ## Règles de travail
 

@@ -12,7 +12,7 @@ import { LangSwitch } from "./LangSwitch";
 import { PLANS } from "../lib/plans";
 import { money as formatMoney } from "../lib/format";
 
-export type Page = "dashboard" | "inbox" | "leads" | "pipeline" | "tasks" | "agenda" | "invoices" | "automation" | "assistant" | "settings";
+export type Page = "dashboard" | "inbox" | "leads" | "pipeline" | "tasks" | "agenda" | "invoices" | "automation" | "reports" | "assistant" | "settings";
 
 /** Totaux du tableau de bord : arrondis à l'euro. */
 const money = (n: number) => formatMoney(n, "EUR", 0);

@@ -29,7 +29,7 @@ Durée estimée : 30 à 45 minutes. Qui : Khalid (base, site), puis Soufyane (Ma
    ```bash
    supabase db push
    ```
-   Les 17 fichiers de `supabase/migrations/` sont appliqués dans l'ordre.
+   Les 18 fichiers de `supabase/migrations/` sont appliqués dans l'ordre.
 4. Vérifier : **Database → Advisors → Security** doit montrer les mêmes alertes que celles justifiées dans
    `docs/securite.md`, et rien d'autre.
 5. **Authentication → Sign In / Providers → Email** : laisser « Confirm email » activé.
@@ -85,7 +85,7 @@ Make (rotation, L5-07), responsable côté client, contrat de sous-traitance sig
 Projet temporaire `valtiq-essai-temporaire` (Paris), migrations téléchargées depuis GitHub et vérifiées par MD5 :
 
 - sans prérequis : arrêt à la migration 12 (pg_cron absent), puis à la 15 (`rls_auto_enable()` absente) ;
-- avec `supabase/prerequis-nouveau-projet.sql` : **les 17 migrations s'installent** ;
+- avec `supabase/prerequis-nouveau-projet.sql` : **les 17 migrations s'installent** (la 18ᵉ, ajoutée le 04/12, ne crée qu'une fonction en lecture seule) ;
 - comparaison avec la base « Valtiq » : **592 éléments identiques** (25 tables, 283 colonnes, 56 fonctions avec leurs
   droits, 77 politiques RLS, 100 index, 15 triggers, 24 droits sur tables, 2 tâches planifiées, 9 tables en temps réel,
   le bucket des pièces jointes) ;

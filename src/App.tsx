@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
-  Activity, AlertTriangle, Bot, Lock, Inbox as InboxIcon, CalendarClock, CalendarDays, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, Search, Settings, Target, Users, X
+  Activity, AlertTriangle, BarChart3, Bot, Lock, Inbox as InboxIcon, CalendarClock, CalendarDays, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, Search, Settings, Target, Users, X
 } from "lucide-react";
 import { recoveryInUrl, supabase, supabaseConfigured, supabaseKey, supabaseUrl } from "./lib/supabase";
 import {
@@ -26,6 +26,7 @@ import { InboxPage, needsReview } from "./components/Inbox";
 import type { CorrectionInput } from "./components/Inbox";
 import { Assistant, Automation, Dashboard, Leads, Pipeline, SettingsPage, Tasks } from "./components/Pages";
 import type { Page } from "./components/Pages";
+import { Reports } from "./components/Reports";
 
 type ModalKind = "lead" | "task" | "deal" | "appointment" | "invoice" | null;
 type Notice = { text: string; error: boolean } | null;
@@ -355,6 +356,7 @@ export default function App() {
     { id: "agenda" as Page, label: t("Agenda"), icon: CalendarDays },
     { id: "invoices" as Page, label: t("Factures"), icon: Receipt },
     { id: "automation" as Page, label: t("Automatisations"), icon: Activity },
+    { id: "reports" as Page, label: t("Rapports"), icon: BarChart3 },
     { id: "assistant" as Page, label: t("Assistant IA"), icon: Bot }
   ];
   const title = nav.find(n => n.id === page)?.label ?? t("Paramètres");
@@ -478,6 +480,7 @@ export default function App() {
           {page === "automation" && (
             <Automation rules={ws.rules} runs={ws.runs} canEdit={org.role === "owner" || org.role === "admin"} onToggle={onToggleRule} />
           )}
+          {page === "reports" && hasPage(org.plan, "reports") && <Reports key={org.id} orgId={org.id} />}
           {page === "assistant" && hasPage(org.plan, "assistant") && <Assistant />}
           {page === "settings" && userId && <SettingsPage org={org} email={email} members={ws.members} invitations={ws.invitations} currentUserId={userId}
             canInvite={org.role === "owner" || org.role === "admin"} busy={busy} onInvite={onInvite} onRevoke={onRevoke} onSignOut={signOut}

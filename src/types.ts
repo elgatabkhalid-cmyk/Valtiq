@@ -112,3 +112,14 @@ export type AppointmentInput = {
 export type InvoiceInput = { number: string; clientName: string; amount: number; issuedAt: string; dueAt: string; status: InvoiceStatus };
 /** Éléments modifiables ou supprimables depuis l'interface. */
 export type EditableKind = "lead" | "deal" | "task" | "appointment" | "invoice";
+
+/** Rapport commercial d'une période (fonction SQL rapport_commercial, v0.12). */
+export type Report = {
+  periode: { debut: string; fin: string };
+  prospects: { nouveaux: number; devenus_clients: number; par_source: { source: string; nouveaux: number; clients: number }[] };
+  ventes: { creees: number; montant_cree: number; gagnees: number; montant_gagne: number; perdues: number; montant_perdu: number; ouvertes_fin: number; pipeline_fin: number };
+  factures: { emises: number; montant_emis: number; encaissees: number; montant_encaisse: number; en_retard: number; montant_en_retard: number };
+  rendez_vous: { total: number; termines: number; annules: number; urgents: number };
+  taches: { creees: number; terminees: number; en_retard: number };
+  emails: { recus: number; traites: number; a_verifier: number; ignores: number; par_type: { type: string; n: number }[] };
+};
