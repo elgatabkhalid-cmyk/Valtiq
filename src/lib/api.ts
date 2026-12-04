@@ -4,7 +4,7 @@ import { isPlan } from "./plans";
 import type {
   ActivityRow, Appointment, AppointmentStatus, AutomationRule, AutomationRun, Company, IntegrationInfo, Invoice, InvoiceStatus,
   Attachment, ContactCategory, EmailDetail, EmailRow, EmailStatus, Mailbox, MessageType, Contact, Invitation, LeadStatus, Member, OrgInfo, Opportunity, Role, Stage,
-  Report, TaskRow, TaskStatus, Workspace,
+  AssistantAction, AssistantAnswer, Report, TaskRow, TaskStatus, Workspace,
   AppointmentInput, DealInput, EditableKind, InvoiceInput, LeadInput, TaskInput
 } from "../types";
 
@@ -288,6 +288,36 @@ export async function setInvoiceStatus(id: string, status: InvoiceStatus) {
 /** Rapport commercial calculé par la base ; `from` et `to` au format AAAA-MM-JJ, bornes incluses. */
 export async function loadReport(orgId: string, from: string, to: string): Promise<Report> {
   return unwrap(await db().rpc("rapport_commercial", { p_org: orgId, p_debut: from, p_fin: to })) as Report;
+}
+
+// ----- Assistant IA (forfaits Business et Premium) -----
+/** Erreur de l'assistant : `code` permet d'afficher un message adapté (ex. « ia_non_configuree »). */
+export class AssistantError extends Error {
+  constructor(public code: string, message: string) { super(message); }
+}
+
+/** Demande à l'assistant IA (fonction Edge « assistant »). La clé Anthropic reste côté serveur. */
+export async function askAssistant(orgId: string, action: AssistantAction, contactId: string, lang: string): Promise<AssistantAnswer> {
+  const { data, error } = await db().functions.invoke("assistant", { body: { org_id: orgId, action, contact_id: contactId, lang } });
+  if (error) {
+    let payload: { error?: string; code?: string } = {};
+    const ctx = (error as { context?: unknown }).context;
+    if (ctx instanceof Response) { try { payload = await ctx.json(); } catch { /* réponse non JSON */ } }
+    throw new AssistantError(payload.code ?? "erreur", payload.error ?? error.message);
+  }
+  return data as AssistantAnswer;
+}
+
+/** Nombre d'appels à l'assistant comptés aujourd'hui pour l'organisation (heure de Paris). */
+export async function assistantUsedToday(orgId: string): Promise<number> {
+  const paris = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+  const start = new Date(`${paris}T00:00:00`);
+  const offset = new Date(start.toLocaleString("en-US", { timeZone: "Europe/Paris" })).getTime() - start.getTime();
+  const since = new Date(start.getTime() - offset).toISOString();
+  const { count, error } = await db().from("ia_utilisations").select("id", { count: "exact", head: true })
+    .eq("organization_id", orgId).gte("created_at", since).or("statut.neq.erreur,jetons_sortie.gt.0");
+  if (error) return 0;
+  return count ?? 0;
 }
 
 // ----- Intégration Make (clé par organisation) -----

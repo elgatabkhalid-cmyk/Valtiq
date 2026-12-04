@@ -29,7 +29,7 @@ Durée estimée : 30 à 45 minutes. Qui : Khalid (base, site), puis Soufyane (Ma
    ```bash
    supabase db push
    ```
-   Les 18 fichiers de `supabase/migrations/` sont appliqués dans l'ordre.
+   Les 20 fichiers de `supabase/migrations/` sont appliqués dans l'ordre.
 4. Vérifier : **Database → Advisors → Security** doit montrer les mêmes alertes que celles justifiées dans
    `docs/securite.md`, et rien d'autre.
 5. **Authentication → Sign In / Providers → Email** : laisser « Confirm email » activé.
@@ -38,6 +38,13 @@ Durée estimée : 30 à 45 minutes. Qui : Khalid (base, site), puis Soufyane (Ma
 7. **Authentication → Emails** : après configuration du SMTP, coller les 3 modèles de `supabase/email-templates/`.
 8. **Project Settings → API Keys** : noter l'URL du projet et la clé **publishable** (`sb_publishable_…`).
    Ne jamais utiliser la clé secrète dans le site.
+9. **Assistant IA** (forfaits Business et Premium) : déployer la fonction Edge depuis le dépôt :
+   ```bash
+   supabase functions deploy assistant
+   ```
+   Puis créer une clé dans l'espace Anthropic du client (console.anthropic.com → API Keys, avec une limite de
+   dépenses mensuelle) et la coller dans **Edge Functions → Secrets** sous le nom `ANTHROPIC_API_KEY`. Jamais dans
+   le dépôt, dans Netlify ou dans une conversation. Sans ce secret, la page Assistant IA affiche « pas encore activé ».
 
 ## 2. Site (Netlify)
 

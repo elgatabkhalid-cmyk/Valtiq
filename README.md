@@ -1,4 +1,4 @@
-# VALTIQ CRM — v0.12.0
+# VALTIQ CRM — v0.13.0
 
 CRM multi-organisation en React + TypeScript + Vite, relié à Supabase (authentification, base de données, temps réel).
 Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
@@ -26,7 +26,7 @@ Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
 | Dossier / fichier | Contenu |
 |---|---|
 | `src/App.tsx` | Session, chargement des données, navigation, fenêtres de saisie |
-| `src/components/Pages.tsx` | Tableau de bord, prospects, pipeline, tâches, automatisations, assistant, paramètres |
+| `src/components/Pages.tsx` | Tableau de bord, prospects, pipeline, tâches, automatisations, paramètres |
 | `src/components/Business.tsx` | Agenda, factures, intégration Make |
 | `src/components/Inbox.tsx` | Boîte de réception |
 | `src/components/Modals.tsx` | Formulaires de création et de modification |
@@ -34,9 +34,11 @@ Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
 | `src/lib/api.ts` | Tous les appels à Supabase |
 | `src/lib/format.ts` | Formatage des dates et montants |
 | `src/components/Reports.tsx` | Page Rapports (période, indicateurs, export CSV, impression / PDF) |
-| `src/lib/plans.ts` | Forfaits Basic / Business / Premium : modules et nombre d'utilisateurs |
+| `src/components/AssistantIA.tsx` | Page Assistant IA (qualification, résumé de fiche, brouillon de relance) |
+| `src/lib/plans.ts` | Forfaits Basic / Business / Premium : modules, nombre d'utilisateurs, analyses IA par jour |
 | `src/i18n*.ts` | Traductions (le français sert de clé) |
 | `supabase/migrations/` | Migrations de la base, au format CLI Supabase |
+| `supabase/functions/assistant/` | Fonction Edge de l'assistant IA (appelle Claude, d'Anthropic ; clé en secret Supabase) |
 | `docs/` | Sécurité, vérifications et décisions, mise en service d'un nouveau client (`nouveau-client.md`) |
 
 ## Historique des versions
@@ -142,4 +144,19 @@ Nouvelle page **Boîte de réception** pour suivre le module emails de l'équipe
 - Calcul fait par la base (fonction `rapport_commercial`, migration 18) avec les droits de l'utilisateur : un
   commercial ne voit pas les e-mails des boîtes privées auxquelles il n'a pas accès. Dates à l'heure de Paris / Madrid.
 - Export CSV (lisible par Excel, formules neutralisées) et impression / PDF (menu masqué à l'impression).
+- Réservée aux forfaits Business et Premium ; cadenas pour Basic.
+
+### Version 0.13.0 — Assistant IA (Business et Premium)
+
+- Nouvelle page « Assistant IA » : on choisit un contact, puis « Qualifier le prospect » (chaud / tiède / froid,
+  signaux d'intérêt, informations manquantes, prochaine action), « Résumer la fiche » ou « Préparer une relance »
+  (brouillon d'e-mail modifiable, à copier ou à ouvrir dans sa messagerie : **rien n'est envoyé automatiquement**).
+- Réponses produites par Claude (Anthropic, modèle `claude-opus-5-5`) via la fonction Edge `assistant`. La clé
+  Anthropic est un **secret Supabase** (`ANTHROPIC_API_KEY`), jamais dans le code, sur GitHub ou dans le navigateur.
+  Sans clé, la page indique « pas encore activé ».
+- La fiche est lue avec les droits de l'utilisateur (un commercial n'envoie jamais à l'IA les e-mails d'une boîte
+  privée qu'il ne voit pas) ; ni adresse e-mail ni téléphone ne sont transmis ; les données sont balisées pour que
+  l'IA ne suive pas d'instructions cachées dans un e-mail.
+- Quotas appliqués par la base (migrations 19 et 20) : 30 analyses par jour en Business, 100 en Premium, 5 par minute
+  et par utilisateur. Chaque appel est enregistré (`ia_utilisations`, jetons consommés) et inscrit au journal d'accès.
 - Réservée aux forfaits Business et Premium ; cadenas pour Basic.

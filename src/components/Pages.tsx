@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bot, Building2, CalendarClock, Check, CircleHelp,
+  Activity, ArrowUpRight, Building2, CalendarClock, Check, CircleHelp,
   Clock3, Inbox, Pencil, Plus, Settings, Sparkles, Target, Trash2, Users
 } from "lucide-react";
 import type {
@@ -360,29 +360,6 @@ export function Automation({ rules, runs, canEdit, onToggle }: {
         {runs.length === 0 && <div className="empty"><Inbox size={24} aria-hidden="true" />{t("Aucune exécution pour le moment. Créez un prospect pour voir la première règle s'exécuter.")}</div>}
       </section>
       <div className="callout"><CircleHelp size={18} /><p>{t("Les règles s'exécutent dans la base de données, même si l'application est fermée. Une règle qui échoue n'empêche jamais l'action de l'utilisateur : l'erreur est simplement inscrite dans ce journal.")}</p></div>
-    </>
-  );
-}
-
-export function Assistant() {
-  return (
-    <>
-      <PageHeading eyebrow="INTELLIGENCE COMMERCIALE" title="Assistant IA" desc="Préparez vos relances et obtenez une aide à la qualification de vos prospects." />
-      <div className="ai-layout">
-        <div className="panel ai-main">
-          <div className="ai-orb"><Bot size={28} /></div>
-          <h2>{t("Votre copilote commercial")}</h2>
-          <p>{t("Fonctionnalité prévue : analyser le contexte d'un prospect, résumer vos échanges et préparer un message de relance adapté.")}</p>
-          <div className="ai-feature"><Sparkles /><div><b>{t("Qualification assistée")}</b><small>{t("Repérer les informations manquantes et les signaux d'intérêt.")}</small></div></div>
-          <div className="ai-feature"><Activity /><div><b>{t("Résumé de fiche")}</b><small>{t("Retrouver rapidement l'historique et les prochaines actions.")}</small></div></div>
-          <div className="ai-feature"><ArrowDownRight /><div><b>{t("Brouillon de relance")}</b><small>{t("Rédiger un message modifiable, jamais envoyé sans validation.")}</small></div></div>
-          <div className="callout"><CircleHelp size={18} /><p>{t("IA non configurée : elle n'est pas disponible dans cette version. Aucun faux résultat IA n'est affiché.")}</p></div>
-        </div>
-        <div className="panel ai-side">
-          <h3>{t("Principes de l'assistant")}</h3><p>{t("La décision finale reste toujours entre vos mains.")}</p>
-          <ul><li>{t("Suggestions vérifiables")}</li><li>{t("Validation humaine obligatoire")}</li><li>{t("Aucun envoi automatique")}</li><li>{t("Respect des permissions CRM")}</li></ul>
-        </div>
-      </div>
     </>
   );
 }

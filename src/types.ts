@@ -123,3 +123,16 @@ export type Report = {
   taches: { creees: number; terminees: number; en_retard: number };
   emails: { recus: number; traites: number; a_verifier: number; ignores: number; par_type: { type: string; n: number }[] };
 };
+
+/** Assistant IA (fonction Edge « assistant », v0.13). */
+export type AssistantAction = "qualification" | "resume" | "relance";
+export type Qualification = {
+  niveau: "chaud" | "tiede" | "froid" | "indetermine"; justification: string;
+  signaux_interet: string[]; informations_manquantes: string[]; prochaine_action: string;
+};
+export type ResumeFiche = { resume: string; points_cles: string[]; prochaines_actions: string[] };
+export type Relance = { objet: string; message: string; conseils: string[] };
+export type AssistantAnswer =
+  | { action: "qualification"; result: Qualification; restant: number }
+  | { action: "resume"; result: ResumeFiche; restant: number }
+  | { action: "relance"; result: Relance; restant: number };
