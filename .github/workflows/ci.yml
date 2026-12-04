@@ -1,0 +1,61 @@
+# Vérifications automatiques de VALTIQ CRM, à chaque push et à chaque pull request.
+# Aucune clé n'est nécessaire : le site est construit avec une adresse Supabase factice.
+name: Vérifications
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site (types, build, traductions, secrets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installation
+        run: npm ci
+      - name: Types TypeScript
+        run: npm run typecheck
+      - name: Construction du site
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://ci.supabase.co
+          VITE_SUPABASE_ANON_KEY: ci-publishable-key
+      - name: Traductions espagnol et anglais complètes
+        run: python3 scripts/check-i18n.py .
+      - name: Aucune clé secrète dans le dépôt ni dans le site construit
+        run: |
+          pattern='sk-ant-[A-Za-z0-9_-]{20,}|sb_secret_[A-Za-z0-9_-]{10,}|eyJhbGciOi[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY'
+          if git grep -nE "$pattern" -- . ':!package-lock.json'; then echo "Clé secrète trouvée dans le dépôt"; exit 1; fi
+          if grep -rnE "$pattern" dist; then echo "Clé secrète trouvée dans le site construit"; exit 1; fi
+          echo "Aucune clé secrète trouvée."
+
+  fonction-ia:
+    name: Fonction Edge « assistant » (types Deno)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Vérification des types
+        # Copie hors du dépôt : le package.json du site gênerait la résolution des modules npm: de Deno.
+        run: |
+          mkdir -p "$RUNNER_TEMP/assistant"
+          cp supabase/functions/assistant/index.ts "$RUNNER_TEMP/assistant/"
+          echo '{"nodeModulesDir":"auto"}' > "$RUNNER_TEMP/assistant/deno.json"
+          cd "$RUNNER_TEMP/assistant" && deno check index.ts
