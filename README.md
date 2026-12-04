@@ -1,4 +1,4 @@
-# VALTIQ CRM — v0.11.0
+# VALTIQ CRM — v0.12.0
 
 CRM multi-organisation en React + TypeScript + Vite, relié à Supabase (authentification, base de données, temps réel).
 Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
@@ -33,6 +33,7 @@ Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
 | `src/components/AuthScreens.tsx`, `LegalPages.tsx`, `LangSwitch.tsx`, `ErrorBoundary.tsx` | Connexion, pages légales, choix de langue, écran d'erreur |
 | `src/lib/api.ts` | Tous les appels à Supabase |
 | `src/lib/format.ts` | Formatage des dates et montants |
+| `src/components/Reports.tsx` | Page Rapports (période, indicateurs, export CSV, impression / PDF) |
 | `src/lib/plans.ts` | Forfaits Basic / Business / Premium : modules et nombre d'utilisateurs |
 | `src/i18n*.ts` | Traductions (le français sert de clé) |
 | `supabase/migrations/` | Migrations de la base, au format CLI Supabase |
@@ -132,3 +133,13 @@ Nouvelle page **Boîte de réception** pour suivre le module emails de l'équipe
 - Le menu affiche les modules du forfait ; un module non inclus apparaît avec un cadenas et invite à changer de forfait.
   Basic : tout le CRM actuel sauf l'assistant IA ; Business et Premium : + assistant IA (puis rapports, agent vocal).
   Répartition modifiable dans `src/lib/plans.ts`.
+
+### Version 0.12.0 — Rapports (Business et Premium)
+
+- Nouvelle page « Rapports » : période au choix (mois en cours, mois dernier, trimestre, année ou dates libres,
+  400 jours au maximum), 4 indicateurs clés (nouveaux prospects, ventes gagnées, taux de transformation, encaissé),
+  détail par source, ventes, facturation, activité (rendez-vous, tâches) et e-mails par type.
+- Calcul fait par la base (fonction `rapport_commercial`, migration 18) avec les droits de l'utilisateur : un
+  commercial ne voit pas les e-mails des boîtes privées auxquelles il n'a pas accès. Dates à l'heure de Paris / Madrid.
+- Export CSV (lisible par Excel, formules neutralisées) et impression / PDF (menu masqué à l'impression).
+- Réservée aux forfaits Business et Premium ; cadenas pour Basic.

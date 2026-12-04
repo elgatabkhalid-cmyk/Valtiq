@@ -11,8 +11,8 @@ const BASIC: readonly Page[] = ["dashboard", "inbox", "leads", "pipeline", "task
 
 export const PLANS: Record<Plan, PlanInfo> = {
   basic: { label: "Basic", maxUsers: 3, pages: BASIC },
-  business: { label: "Business", maxUsers: 8, pages: [...BASIC, "assistant"] },
-  premium: { label: "Premium", maxUsers: 20, pages: [...BASIC, "assistant"] }
+  business: { label: "Business", maxUsers: 8, pages: [...BASIC, "reports", "assistant"] },
+  premium: { label: "Premium", maxUsers: 20, pages: [...BASIC, "reports", "assistant"] }
 };
 
 const ORDER: Plan[] = ["basic", "business", "premium"];
