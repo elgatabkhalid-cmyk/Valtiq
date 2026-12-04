@@ -25,8 +25,9 @@ du projet `znzdvhfczkhyubkjqvow`. Pour recréer une base : exécuter d'abord `su
 | 14 | 20261118140016 | v0_8_securite_fonctions | CRM |
 | 15 | 20261118141431 | v0_8_1_cron_relances ² | CRM |
 | 16 | 20261124011215 | v0_10_boites_privees ³ | CRM (validé par l'Automatisation) |
+| 17 | 20261204133644 | v0_11_forfaits ⁴ | CRM |
 
-Les fichiers 1 à 16 sont une **copie exacte** du SQL enregistré dans Supabase, vérifiée le 18/11/2026 (le 24/11/2026 pour le 16) par
+Les fichiers 1 à 17 sont une **copie exacte** du SQL enregistré dans Supabase, vérifiée le 18/11/2026 (le 24/11/2026 pour le 16, le 04/12/2026 pour le 17) par
 comparaison de `md5sum <fichier>` avec `select version, md5(statements[1]) from supabase_migrations.schema_migrations` :
 
 ```
@@ -46,6 +47,7 @@ a5d7d41b1d2cfc198d7d3be3e79162e7  20261115232128_v0_6_emails_03_securite.sql
 9e263d2b0313bfdf8eda122900b2a54a  20261118140016_v0_8_securite_fonctions.sql
 2a44d0e34e68bf6362fd5e6ec1f1bd99  20261118141431_v0_8_1_cron_relances.sql
 7bd416269ffb3d77de99320a2a45ac6e  20261124011215_v0_10_boites_privees.sql
+eaffaebb5a8af4a564a8ea276d901d10  20261204133644_v0_11_forfaits.sql
 ```
 
 ¹ Schéma de base, exécuté à l'origine dans le SQL Editor (ancien `schema_v0_2.sql`). Il a été inscrit comme
@@ -58,6 +60,8 @@ Les anciens fichiers `supabase/migration_v0_*.sql` (dont les versions v0_3 à v0
 à ce qui avait été appliqué) ont été remplacés par ce dossier ; ils restent consultables dans l'historique Git.
 ³ Confidentialité des boîtes mail privées (audit du 18/11/2026) : routage sans recopie du contenu, export RGPD filtré,
 visibilité et propriétaire d'une boîte modifiables par le seul owner, table `emails` en temps réel. Voir `docs/securite.md`.
+⁴ Forfaits Basic / Business / Premium : colonne `organizations.plan` (modifiable seulement par VALTIQ, sans utilisateur
+connecté) et limite d'utilisateurs 3 / 8 / 20 appliquée par la base sur les invitations et les membres.
 
 ## Règles de travail
 

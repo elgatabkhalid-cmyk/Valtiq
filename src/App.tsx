@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
-  Activity, AlertTriangle, Bot, Inbox as InboxIcon, CalendarClock, CalendarDays, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, Search, Settings, Target, Users, X
+  Activity, AlertTriangle, Bot, Lock, Inbox as InboxIcon, CalendarClock, CalendarDays, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, Search, Settings, Target, Users, X
 } from "lucide-react";
 import { recoveryInUrl, supabase, supabaseConfigured, supabaseKey, supabaseUrl } from "./lib/supabase";
 import {
@@ -13,6 +13,7 @@ import {
 import { emptyWorkspace } from "./types";
 import { loc, t, tv, useLang } from "./i18n";
 import { isoDay, money } from "./lib/format";
+import { PLANS, hasPage, planFor } from "./lib/plans";
 import { LangSwitch } from "./components/LangSwitch";
 import type {
   AppointmentInput, AppointmentStatus, DealInput, EditableKind, EmailStatus, DealRow, IntegrationInfo, Invoice, InvoiceInput, InvoiceStatus,
@@ -163,6 +164,8 @@ export default function App() {
   }
 
   const org = orgs?.find(o => o.id === orgId) ?? null;
+  // Module hors forfait (changement d'organisation ou de forfait) : retour à la vue d'ensemble
+  useEffect(() => { if (org && !hasPage(org.plan, page)) setPage("dashboard"); }, [org, page]);
 
   // Noms affichés
   const nameOf = useCallback((id: string | null) => {
@@ -377,7 +380,7 @@ export default function App() {
         </div>
         <div className="nav-label">{t("ESPACE COMMERCIAL")}</div>
         <nav>
-          {nav.map(n => (
+          {nav.map(n => hasPage(org.plan, n.id) ? (
             <button type="button" key={n.id} className={`nav-item ${page === n.id ? "active" : ""}`}
               onClick={() => { setPage(n.id); setMobileNav(false); }}>
               <n.icon size={18} /><span>{n.label}</span>
@@ -385,6 +388,12 @@ export default function App() {
               {n.id === "inbox" && emailsToReview > 0 && <em>{emailsToReview}</em>}
               {n.id === "agenda" && urgentAppts.length > 0 && <em>{urgentAppts.length}</em>}
               {n.id === "invoices" && overdueInvoices.length > 0 && <em>{overdueInvoices.length}</em>}
+            </button>
+          ) : (
+            <button type="button" key={n.id} className="nav-item locked" aria-label={`${n.label} — ${t("Non inclus dans votre forfait")}`}
+              title={t("Inclus dans le forfait {plan}", { plan: PLANS[planFor(n.id)].label })}
+              onClick={() => { setNotice({ text: t("Ce module est inclus dans le forfait {plan}. Contactez VALTIQ pour changer de forfait.", { plan: PLANS[planFor(n.id)].label }), error: false }); setMobileNav(false); }}>
+              <n.icon size={18} /><span>{n.label}</span><Lock size={13} className="nav-lock" aria-hidden="true" />
             </button>
           ))}
         </nav>
@@ -469,7 +478,7 @@ export default function App() {
           {page === "automation" && (
             <Automation rules={ws.rules} runs={ws.runs} canEdit={org.role === "owner" || org.role === "admin"} onToggle={onToggleRule} />
           )}
-          {page === "assistant" && <Assistant />}
+          {page === "assistant" && hasPage(org.plan, "assistant") && <Assistant />}
           {page === "settings" && userId && <SettingsPage org={org} email={email} members={ws.members} invitations={ws.invitations} currentUserId={userId}
             canInvite={org.role === "owner" || org.role === "admin"} busy={busy} onInvite={onInvite} onRevoke={onRevoke} onSignOut={signOut}
             canExport={org.role === "owner" || org.role === "admin"} onExport={onExport}

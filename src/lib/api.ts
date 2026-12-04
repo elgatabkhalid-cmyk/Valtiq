@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import { t } from "../i18n";
+import { isPlan } from "./plans";
 import type {
   ActivityRow, Appointment, AppointmentStatus, AutomationRule, AutomationRun, Company, IntegrationInfo, Invoice, InvoiceStatus,
   Attachment, ContactCategory, EmailDetail, EmailRow, EmailStatus, Mailbox, MessageType, Contact, Invitation, LeadStatus, Member, OrgInfo, Opportunity, Role, Stage,
@@ -33,11 +34,11 @@ export function errMsg(e: unknown): string {
 
 export async function listMemberships(userId: string): Promise<OrgInfo[]> {
   const rows = unwrap(
-    await db().from("organization_members").select("organization_id, role, organizations(name)").eq("user_id", userId)
+    await db().from("organization_members").select("organization_id, role, organizations(name, plan)").eq("user_id", userId)
   ) as any[];
   return (rows ?? []).map((r: any) => {
     const o = Array.isArray(r.organizations) ? r.organizations[0] : r.organizations;
-    return { id: r.organization_id as string, role: r.role, name: (o?.name as string) ?? "Organisation" };
+    return { id: r.organization_id as string, role: r.role, name: (o?.name as string) ?? "Organisation", plan: isPlan(o?.plan) ? o.plan : "basic" };
   });
 }
 

@@ -1,4 +1,4 @@
-# VALTIQ CRM — v0.10.0
+# VALTIQ CRM — v0.11.0
 
 CRM multi-organisation en React + TypeScript + Vite, relié à Supabase (authentification, base de données, temps réel).
 Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
@@ -33,6 +33,7 @@ Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
 | `src/components/AuthScreens.tsx`, `LegalPages.tsx`, `LangSwitch.tsx`, `ErrorBoundary.tsx` | Connexion, pages légales, choix de langue, écran d'erreur |
 | `src/lib/api.ts` | Tous les appels à Supabase |
 | `src/lib/format.ts` | Formatage des dates et montants |
+| `src/lib/plans.ts` | Forfaits Basic / Business / Premium : modules et nombre d'utilisateurs |
 | `src/i18n*.ts` | Traductions (le français sert de clé) |
 | `supabase/migrations/` | Migrations de la base, au format CLI Supabase |
 | `docs/` | Sécurité, vérifications et décisions, mise en service d'un nouveau client (`nouveau-client.md`) |
@@ -122,3 +123,12 @@ Nouvelle page **Boîte de réception** pour suivre le module emails de l'équipe
 - Décision D-10 : un site Netlify et un projet Supabase par client. Procédure dans `docs/nouveau-client.md` ;
   politique de confidentialité mise à jour en conséquence.
 - Fournisseur d'IA retenu (01/12/2026) : Anthropic (modèles Claude), affiché dans la politique de confidentialité.
+
+
+### Version 0.11.0 — Forfaits par client
+
+- Chaque organisation a un forfait : Basic (3 utilisateurs), Business (8) ou Premium (20). Seul VALTIQ peut le changer.
+- La limite d'utilisateurs est appliquée par la base (invitations et membres) et affichée dans Paramètres.
+- Le menu affiche les modules du forfait ; un module non inclus apparaît avec un cadenas et invite à changer de forfait.
+  Basic : tout le CRM actuel sauf l'assistant IA ; Business et Premium : + assistant IA (puis rapports, agent vocal).
+  Répartition modifiable dans `src/lib/plans.ts`.

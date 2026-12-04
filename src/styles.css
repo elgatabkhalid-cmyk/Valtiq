@@ -535,3 +535,5 @@ th.amount, td.amount { text-align: right; white-space: nowrap; }
 /* Mobile : les champs à copier (URL, clés) restent dans la largeur de l'écran */
 .copy-field, .copy-field > div { min-width: 0; max-width: 100%; }
 .copy-field code { min-width: 0; overflow-wrap: anywhere; word-break: break-all; }
+.nav-item.locked{opacity:.55;cursor:pointer}.nav-item.locked:hover{opacity:.8}.nav-item .nav-lock{margin-left:auto;flex-shrink:0}
+@media(min-width:1050px){.settings-grid{grid-template-columns:repeat(3,1fr)}}
