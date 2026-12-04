@@ -27,8 +27,10 @@ du projet `znzdvhfczkhyubkjqvow`. Pour recréer une base : exécuter d'abord `su
 | 16 | 20261124011215 | v0_10_boites_privees ³ | CRM (validé par l'Automatisation) |
 | 17 | 20261204133644 | v0_11_forfaits ⁴ | CRM |
 | 18 | 20261204134612 | v0_12_rapports ⁵ | CRM |
+| 19 | 20261204142825 | v0_13_assistant_ia ⁶ | CRM |
+| 20 | 20261204143749 | v0_13_1_ia_terminer_service ⁶ | CRM |
 
-Les fichiers 1 à 17 sont une **copie exacte** du SQL enregistré dans Supabase, vérifiée le 18/11/2026 (le 24/11/2026 pour le 16, le 04/12/2026 pour le 17) par
+Les fichiers 1 à 20 sont une **copie exacte** du SQL enregistré dans Supabase, vérifiée le 18/11/2026 (le 24/11/2026 pour le 16, le 04/12/2026 pour les 17 à 20) par
 comparaison de `md5sum <fichier>` avec `select version, md5(statements[1]) from supabase_migrations.schema_migrations` :
 
 ```
@@ -50,6 +52,8 @@ a5d7d41b1d2cfc198d7d3be3e79162e7  20261115232128_v0_6_emails_03_securite.sql
 7bd416269ffb3d77de99320a2a45ac6e  20261124011215_v0_10_boites_privees.sql
 eaffaebb5a8af4a564a8ea276d901d10  20261204133644_v0_11_forfaits.sql
 0bcc1eb0215b53e197588c7c1adec37c  20261204134612_v0_12_rapports.sql
+febd165d4e0b2adf0099b83613159726  20261204142825_v0_13_assistant_ia.sql
+4aa43710b114a8272d608ee16be368f2  20261204143749_v0_13_1_ia_terminer_service.sql
 ```
 
 ¹ Schéma de base, exécuté à l'origine dans le SQL Editor (ancien `schema_v0_2.sql`). Il a été inscrit comme
@@ -66,6 +70,10 @@ visibilité et propriétaire d'une boîte modifiables par le seul owner, table `
 connecté) et limite d'utilisateurs 3 / 8 / 20 appliquée par la base sur les invitations et les membres.
 ⁵ Fonction `rapport_commercial(org, début, fin)` en lecture seule, SECURITY INVOKER (les règles RLS de l'utilisateur
 s'appliquent), réservée aux membres de l'organisation ; aucune fonction appelée par Make n'est modifiée.
+⁶ Assistant IA : table `ia_utilisations` (lecture par les membres, aucune écriture directe), `ia_reserver_appel`
+(membre, forfait Business / Premium, contact de l'organisation, quota 30 / 100 par jour et 5 par minute, journal
+d'accès) et `ia_terminer_appel`. La migration 20 réserve `ia_terminer_appel` à la fonction Edge (rôle `service_role`) :
+un utilisateur ne peut plus clore lui-même un appel en cours pour le sortir du quota.
 
 ## Règles de travail
 

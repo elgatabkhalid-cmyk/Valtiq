@@ -24,9 +24,10 @@ import { AppointmentForm, DealForm, InvoiceForm, LeadForm, Modal, TaskForm } fro
 import { Agenda, Invoices, MakeIntegration, isOverdue, upcomingUrgent } from "./components/Business";
 import { InboxPage, needsReview } from "./components/Inbox";
 import type { CorrectionInput } from "./components/Inbox";
-import { Assistant, Automation, Dashboard, Leads, Pipeline, SettingsPage, Tasks } from "./components/Pages";
+import { Automation, Dashboard, Leads, Pipeline, SettingsPage, Tasks } from "./components/Pages";
 import type { Page } from "./components/Pages";
 import { Reports } from "./components/Reports";
+import { AssistantIA } from "./components/AssistantIA";
 
 type ModalKind = "lead" | "task" | "deal" | "appointment" | "invoice" | null;
 type Notice = { text: string; error: boolean } | null;
@@ -481,7 +482,7 @@ export default function App() {
             <Automation rules={ws.rules} runs={ws.runs} canEdit={org.role === "owner" || org.role === "admin"} onToggle={onToggleRule} />
           )}
           {page === "reports" && hasPage(org.plan, "reports") && <Reports key={org.id} orgId={org.id} />}
-          {page === "assistant" && hasPage(org.plan, "assistant") && <Assistant />}
+          {page === "assistant" && hasPage(org.plan, "assistant") && <AssistantIA key={org.id} orgId={org.id} contacts={leadRows} lang={lang} aiPerDay={PLANS[org.plan].aiPerDay} />}
           {page === "settings" && userId && <SettingsPage org={org} email={email} members={ws.members} invitations={ws.invitations} currentUserId={userId}
             canInvite={org.role === "owner" || org.role === "admin"} busy={busy} onInvite={onInvite} onRevoke={onRevoke} onSignOut={signOut}
             canExport={org.role === "owner" || org.role === "admin"} onExport={onExport}

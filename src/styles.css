@@ -567,3 +567,28 @@ th.amount, td.amount { text-align: right; white-space: nowrap; }
   .bar-track{background:#ddd!important}.bar-fill{background:#555!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .kpi-grid{grid-template-columns:repeat(4,1fr)!important}.report-grid{grid-template-columns:1fr 1fr!important}
 }
+
+/* Assistant IA (v0.13) */
+.ai-work{display:grid;gap:14px;align-content:start}
+.ai-label{font-size:12px;color:var(--muted);font-weight:600}
+.ai-picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.ai-search{width:auto}
+.ai-picker select{min-width:0;width:100%}
+.ai-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ai-action{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--panel2,#171a1e);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text,#e1e4e7)}
+.ai-action svg{flex-shrink:0;margin-top:2px;color:var(--silver,#c6cbd1)}
+.ai-action b{display:block;font-size:13px}.ai-action small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.ai-action:hover:not(:disabled){border-color:#5a636c}.ai-action.active{border-color:#e0e4e8}
+.ai-action:disabled{opacity:.5;cursor:not-allowed}
+.ai-result{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.ai-result>p,.ai-block p{font-size:13px;line-height:1.6;color:var(--text,#e1e4e7);margin:0;white-space:pre-wrap}
+.ai-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai-result-head h3{font:700 15px Manrope;margin:0}
+.ai-block h4{font-size:12px;letter-spacing:.3px;color:var(--muted);margin:0 0 6px}
+.ai-block ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--text,#e1e4e7)}
+.ai-input{width:100%;background:#0f1215;border:1px solid var(--line);color:var(--text,#eef0f2);border-radius:7px;padding:10px;font:inherit;font-size:13px;line-height:1.55}
+textarea.ai-input{resize:vertical}
+.ai-draft-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ai-draft-actions a{text-decoration:none}
+.ai-quota{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:760px){.ai-picker,.ai-actions{grid-template-columns:1fr}}

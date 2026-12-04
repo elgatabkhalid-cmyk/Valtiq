@@ -40,6 +40,7 @@ exécutables par `authenticated` (le CRM ne les appelle pas).
 | `journaliser_acces` | Accès à l'élément consulté (boîte mail, organisation) |
 | `exporter_donnees_contact` | Rôle owner ou admin |
 | `effacer_donnees_contact` | Rôle owner uniquement |
+| `ia_reserver_appel` | Membre de l'organisation, forfait Business / Premium, contact de l'organisation, quotas (30 / 100 par jour, 5 par minute) ; appelée par la fonction Edge `assistant` avec le jeton de l'utilisateur |
 
 ### Utilisées par les politiques RLS (rôle `authenticated`)
 
@@ -52,7 +53,7 @@ exécutables par `authenticated` (le CRM ne les appelle pas).
 
 `_org_depuis_jeton`, `_hash_token`, `_mk_*`, `_categorie_par_code`, `_type_par_code`, `_contexte_email`,
 `_email_router_metier`, `_journaliser`, `_parametres_messagerie`, `purger_donnees_expirees`, `fichiers_a_effacer`
-(rôle `service_role` / tâches planifiées) et toutes les fonctions de déclencheur (`trg_*`, `automation_*`,
+(rôle `service_role` / tâches planifiées), `ia_terminer_appel` (fonction Edge `assistant`, clé service ; migration 20) et toutes les fonctions de déclencheur (`trg_*`, `automation_*`,
 `handle_new_user`, `protect_last_owner`, `invitations_before_insert`, `invoices_sync_paid`), plus `rls_auto_enable`.
 
 ## Résultats des tests (18/11/2026)
@@ -109,6 +110,19 @@ Point restant, hors périmètre de l'audit : la création automatique d'un conta
 (`email_appliquer_classification`) fonctionne aussi pour une boîte privée ; le nom et l'adresse de l'expéditeur
 deviennent alors une fiche contact partagée. À décider avec l'équipe Automatisation avant d'ouvrir des boîtes privées.
 
+## Assistant IA — v0.13 (04/12/2026)
+
+- La clé Anthropic est un secret de la fonction Edge (`ANTHROPIC_API_KEY`, Supabase → Edge Functions → Secrets).
+  Elle n'est jamais dans le code, sur GitHub, dans Netlify ni dans le navigateur ; elle n'apparaît dans aucune réponse.
+- La fonction exige un utilisateur connecté (`verify_jwt`) et lit la fiche **avec son jeton** : la RLS s'applique,
+  les e-mails des boîtes privées auxquelles il n'a pas accès ne sont jamais envoyés à l'IA. Ni adresse e-mail ni
+  téléphone ne sont transmis ; les textes d'e-mail sont tronqués (1 500 caractères).
+- Les données sont envoyées entre balises `<donnees_crm>` avec la consigne de ne suivre aucune instruction qu'elles
+  contiendraient (injection par e-mail). La réponse a un format JSON imposé ; rien n'est envoyé au contact.
+- Quotas appliqués par la base, avant tout appel payant. La clôture d'un appel (`ia_terminer_appel`) n'est possible
+  qu'avec la clé service, fournie automatiquement par Supabase à la fonction Edge (migration 20).
+- Tests : 15/15 sur la base (rollback), 21/21 sur la fonction (Supabase et Anthropic simulés), 29/29 sur la page.
+
 ## En-têtes HTTP du site
 
 `public/_headers` : `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` et, depuis
@@ -125,7 +139,7 @@ Inchangées après la v0.10 (24/11/2026).
 | Alerte | Nombre | Justification |
 | --- | --- | --- |
 | `anon_security_definer_function_executable` | 8 | Voulu : ce sont les 8 fonctions appelées par Make, protégées par jeton (tests ci-dessus) |
-| `authenticated_security_definer_function_executable` | 12 | Voulu : fonctions du CRM et de la RLS, chacune contrôle le rôle ou l'appartenance (tests ci-dessus) |
+| `authenticated_security_definer_function_executable` | 13 | Voulu : fonctions du CRM et de la RLS, chacune contrôle le rôle ou l'appartenance (tests ci-dessus) ; 13ᵉ : `ia_reserver_appel` (v0.13) |
 | `auth_leaked_password_protection` | 1 | Nécessite un plan payant Supabase : à activer en L3-03 après le choix du plan (L2-02) |
 | `rls_enabled_no_policy` (INFO) | 1 | Voulu : `integration_tokens` n'est accessible que par les fonctions ci-dessus |
 | `unindexed_foreign_keys`, `unused_index` (INFO, performance) | 50 | Sans effet avec le volume actuel ; à revoir dès qu'une base client dépasse quelques milliers de lignes |
