@@ -29,7 +29,7 @@ Durée estimée : 30 à 45 minutes. Qui : Khalid (base, site), puis Soufyane (Ma
    ```bash
    supabase db push
    ```
-   Les 20 fichiers de `supabase/migrations/` sont appliqués dans l'ordre.
+   Les 21 fichiers de `supabase/migrations/` sont appliqués dans l'ordre.
 4. Vérifier : **Database → Advisors → Security** doit montrer les mêmes alertes que celles justifiées dans
    `docs/securite.md`, et rien d'autre.
 5. **Authentication → Sign In / Providers → Email** : laisser « Confirm email » activé.

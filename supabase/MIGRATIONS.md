@@ -29,8 +29,9 @@ du projet `znzdvhfczkhyubkjqvow`. Pour recréer une base : exécuter d'abord `su
 | 18 | 20261204134612 | v0_12_rapports ⁵ | CRM |
 | 19 | 20261204142825 | v0_13_assistant_ia ⁶ | CRM |
 | 20 | 20261204143749 | v0_13_1_ia_terminer_service ⁶ | CRM |
+| 21 | 20261204144833 | v0_13_2_index_cles_etrangeres ⁷ | CRM |
 
-Les fichiers 1 à 20 sont une **copie exacte** du SQL enregistré dans Supabase, vérifiée le 18/11/2026 (le 24/11/2026 pour le 16, le 04/12/2026 pour les 17 à 20) par
+Les fichiers 1 à 21 sont une **copie exacte** du SQL enregistré dans Supabase, vérifiée le 18/11/2026 (le 24/11/2026 pour le 16, le 04/12/2026 pour les 17 à 21) par
 comparaison de `md5sum <fichier>` avec `select version, md5(statements[1]) from supabase_migrations.schema_migrations` :
 
 ```
@@ -54,6 +55,7 @@ eaffaebb5a8af4a564a8ea276d901d10  20261204133644_v0_11_forfaits.sql
 0bcc1eb0215b53e197588c7c1adec37c  20261204134612_v0_12_rapports.sql
 febd165d4e0b2adf0099b83613159726  20261204142825_v0_13_assistant_ia.sql
 4aa43710b114a8272d608ee16be368f2  20261204143749_v0_13_1_ia_terminer_service.sql
+af3d8e2caac096b690f3a678a6759397  20261204144833_v0_13_2_index_cles_etrangeres.sql
 ```
 
 ¹ Schéma de base, exécuté à l'origine dans le SQL Editor (ancien `schema_v0_2.sql`). Il a été inscrit comme
@@ -74,6 +76,9 @@ s'appliquent), réservée aux membres de l'organisation ; aucune fonction appel�
 (membre, forfait Business / Premium, contact de l'organisation, quota 30 / 100 par jour et 5 par minute, journal
 d'accès) et `ia_terminer_appel`. La migration 20 réserve `ia_terminer_appel` à la fonction Edge (rôle `service_role`) :
 un utilisateur ne peut plus clore lui-même un appel en cours pour le sortir du quota.
+⁷ 33 index sur les clés étrangères (performances des fiches et des suppressions quand la base grossit). Les 4 alertes
+`unindexed_foreign_keys` restantes portent sur des clés déjà couvertes par un index aux mêmes colonnes dans un autre
+ordre (`organization_id` en premier) : PostgreSQL les utilise, elles ne sont pas dupliquées.
 
 ## Règles de travail
 

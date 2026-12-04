@@ -142,7 +142,8 @@ Inchangées après la v0.10 (24/11/2026).
 | `authenticated_security_definer_function_executable` | 13 | Voulu : fonctions du CRM et de la RLS, chacune contrôle le rôle ou l'appartenance (tests ci-dessus) ; 13ᵉ : `ia_reserver_appel` (v0.13) |
 | `auth_leaked_password_protection` | 1 | Nécessite un plan payant Supabase : à activer en L3-03 après le choix du plan (L2-02) |
 | `rls_enabled_no_policy` (INFO) | 1 | Voulu : `integration_tokens` n'est accessible que par les fonctions ci-dessus |
-| `unindexed_foreign_keys`, `unused_index` (INFO, performance) | 50 | Sans effet avec le volume actuel ; à revoir dès qu'une base client dépasse quelques milliers de lignes |
+| `unindexed_foreign_keys` (INFO, performance) | 4 | Clés déjà couvertes par un index aux mêmes colonnes dans un autre ordre ; les 33 autres ont été indexées le 04/12/2026 (migration 21) |
+| `unused_index` (INFO, performance) | ~50 | Normal tant que les bases sont presque vides : PostgreSQL ne se sert d'un index qu'à partir d'un certain volume |
 
 ## Procédure de rotation d'un jeton d'intégration (L5-07, L11-07)
 
