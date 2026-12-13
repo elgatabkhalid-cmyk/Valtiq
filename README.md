@@ -3,6 +3,8 @@
 CRM multi-organisation en React + TypeScript + Vite, relié à Supabase (authentification, base de données, temps réel).
 Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
 
+> **Projet en pause depuis le 13/12/2026** : état, décisions en attente, coûts et redémarrage dans [`docs/reprise.md`](docs/reprise.md).
+
 ## Démarrage
 1. `npm install`
 2. Copier `.env.example` en `.env` et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`
@@ -40,7 +42,7 @@ Les données arrivent aussi par Make (scénarios de l'équipe Automatisation).
 | `supabase/migrations/` | Migrations de la base, au format CLI Supabase |
 | `supabase/functions/assistant/` | Fonction Edge de l'assistant IA (appelle Claude, d'Anthropic ; clé en secret Supabase) |
 | `.github/workflows/ci.yml`, `scripts/check-i18n.py` | Vérifications automatiques GitHub : types, construction, traductions, absence de clé secrète, fonction IA |
-| `docs/` | Sécurité, vérifications et décisions, mise en service d'un nouveau client (`nouveau-client.md`) |
+| `docs/` | Pause et reprise (`reprise.md`), sécurité, vérifications et décisions, mise en service d'un nouveau client (`nouveau-client.md`) |
 
 ## Historique des versions
 
